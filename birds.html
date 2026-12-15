@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مهمة متحف الفقاريات — قاعة الثدييات</title>
+  <title>مهمة متحف الفقاريات — قاعة الطيور</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
     body { background-color: #090d16; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: auto; touch-action: auto; padding: 8px; }
@@ -15,21 +15,21 @@
     .top-bar button { pointer-events: auto; }
     .hud-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .hud-pill { background: rgba(15, 23, 42, 0.9); border: 2px solid #fbbf24; color: #ffffff; padding: 9px 20px; border-radius: 50px; font-size: 18px; font-weight: bold; }
-    .back-btn { background: rgba(15, 23, 42, 0.92); border: 2px solid #fbbf24; color: #ffffff; padding: 9px 20px; border-radius: 50px; font-size: 18px; font-weight: bold; cursor: pointer; }
-    .back-btn:hover { background: #b45309; }
+    .back-btn { background: rgba(15, 23, 42, 0.92); border: 2px solid #38bdf8; color: #ffffff; padding: 9px 20px; border-radius: 50px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .back-btn:hover { background: #0284c7; }
     #arwa-img { position: absolute; bottom: 0; right: 16px; height: 220px; width: auto; z-index: 4; display: none; pointer-events: none; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6)); }
 
-    .info-card-panel { position: absolute; top: 52%; left: 44px; transform: translateY(-50%); width: 790px; max-width: calc(100% - 88px); background: rgba(15, 23, 42, 0.95); border: 4px solid #fbbf24; border-radius: 26px; padding: 26px 32px; color: #ffffff; z-index: 16; }
+    .info-card-panel { position: absolute; top: 52%; left: 44px; transform: translateY(-50%); width: 790px; max-width: calc(100% - 88px); background: rgba(15, 23, 42, 0.95); border: 4px solid #38bdf8; border-radius: 26px; padding: 26px 32px; color: #ffffff; z-index: 16; }
     .info-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid rgba(255, 255, 255, 0.15); gap: 8px; flex-wrap: wrap; }
-    .info-title { font-size: 24px; font-weight: bold; color: #fde047; }
-    .info-badge { background: rgba(251, 191, 36, 0.18); border: 1px solid #fbbf24; color: #fef08a; padding: 5px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+    .info-title { font-size: 24px; font-weight: bold; color: #7dd3fc; }
+    .info-badge { background: rgba(56, 189, 248, 0.18); border: 1px solid #38bdf8; color: #e0f2fe; padding: 5px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; }
     .bullets { list-style: none; display: flex; flex-direction: column; gap: 11px; margin: 16px 0 22px; }
-    .bullets li { background: rgba(30, 41, 59, 0.92); border-right: 4px solid #fbbf24; padding: 12px 16px; border-radius: 12px; font-size: 19px; line-height: 1.5; }
+    .bullets li { background: rgba(30, 41, 59, 0.92); border-right: 4px solid #38bdf8; padding: 12px 16px; border-radius: 12px; font-size: 19px; line-height: 1.5; }
 
     .quiz-panel { position: absolute; top: 52%; left: 40px; transform: translateY(-50%); width: 810px; max-width: calc(100% - 80px); background: rgba(15, 23, 42, 0.94); border: 4px solid #f59e0b; border-radius: 26px; padding: 24px 30px; color: #ffffff; z-index: 14; }
     .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid rgba(255, 255, 255, 0.15); gap: 8px; flex-wrap: wrap; }
     .quiz-hall-title { font-size: 22px; font-weight: bold; color: #fbbf24; }
-    .quiz-type-badge { background: rgba(251, 191, 36, 0.22); border: 1px solid #fbbf24; color: #fef08a; padding: 4px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; margin-right: 10px; }
+    .quiz-type-badge { background: rgba(56, 189, 248, 0.22); border: 1px solid #38bdf8; color: #bae6fd; padding: 4px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; margin-right: 10px; }
     .quiz-progress { font-size: 17px; background: rgba(255, 255, 255, 0.14); padding: 6px 16px; border-radius: 20px; }
     .question-box { background: #f8fafc; color: #0f172a; font-size: 21px; font-weight: bold; padding: 16px 20px; border-radius: 18px; text-align: center; margin-bottom: 16px; line-height: 1.45; }
     .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
@@ -47,17 +47,15 @@
     .feedback-text { font-size: 18px; font-weight: bold; color: #fef3c7; }
     .action-btn { background: linear-gradient(180deg, #22c55e, #16a34a); color: #ffffff; border: none; padding: 12px 28px; font-size: 19px; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 16px rgba(34, 197, 94, 0.45); }
 
-    #mam-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; touch-action: none; }
-    .growth-panel { background: rgba(15, 23, 42, 0.92); border: 3px solid #fbbf24; border-radius: 50px; padding: 8px 22px; display: flex; align-items: center; gap: 16px; color: #ffffff; }
-    .stage-label { font-size: 18px; font-weight: bold; color: #fde047; min-width: 255px; }
+    #bird-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; touch-action: none; }
+    .growth-panel { background: rgba(15, 23, 42, 0.92); border: 3px solid #38bdf8; border-radius: 50px; padding: 8px 22px; display: flex; align-items: center; gap: 16px; color: #ffffff; }
+    .stage-label { font-size: 18px; font-weight: bold; color: #7dd3fc; min-width: 255px; }
     .progress-track { width: 230px; height: 20px; background: #1e293b; border-radius: 20px; border: 2px solid #94a3b8; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #22c55e, #fde047); transition: width 0.2s ease; }
-    .guide-bar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.92); border: 2px solid #fbbf24; color: #fef3c7; padding: 9px 26px; border-radius: 50px; font-size: 17px; font-weight: bold; z-index: 15; pointer-events: none; white-space: nowrap; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15); transition: width 0.2s ease; }
+    .guide-bar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.92); border: 2px solid #38bdf8; color: #e0f2fe; padding: 9px 26px; border-radius: 50px; font-size: 17px; font-weight: bold; z-index: 15; pointer-events: none; white-space: nowrap; }
 
-    .touch-dpad { position: absolute; bottom: 48px; left: 22px; z-index: 16; display: none; flex-direction: column; align-items: center; gap: 6px; }
-    .dpad-row { display: flex; gap: 6px; }
-    .dpad-btn { width: 44px; height: 44px; border-radius: 12px; border: 2px solid #fbbf24; background: rgba(15, 23, 42, 0.9); color: #fde047; font-size: 18px; font-weight: bold; cursor: pointer; }
-    .dpad-btn:active { background: #d97706; color: #ffffff; }
+    #beak-banner { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.92); border: 3px solid #38bdf8; border-radius: 22px; padding: 10px 28px; display: none; align-items: center; gap: 18px; color: #ffffff; z-index: 14; white-space: nowrap; }
+    #beak-banner.active { display: flex; }
 
     .victory-modal { position: absolute; inset: 0; background: rgba(9, 13, 22, 0.86); display: none; justify-content: center; align-items: center; z-index: 30; padding: 16px; }
     .victory-modal.show { display: flex; }
@@ -79,14 +77,15 @@
       .growth-panel { padding: 6px 12px; gap: 8px; }
       .stage-label { min-width: 110px; font-size: 12px; }
       .progress-track { width: 100px; height: 14px; }
-      .guide-bar { font-size: 11px; padding: 6px 12px; max-width: 94%; white-space: normal; text-align: center; bottom: 8px; }
-      .touch-dpad { display: flex; }
+      #beak-banner { top: 56px; padding: 6px 12px; gap: 8px; font-size: 11px; max-width: 96%; white-space: normal; }
+      #beak-banner span { font-size: 11px !important; }
+      .guide-bar { font-size: 11px; padding: 6px 12px; max-width: 94%; white-space: normal; text-align: center; }
     }
   </style>
 </head>
 <body>
 <div id="game-container">
-  <img id="bg-img" src="assets/mammals_bg.jpg" alt="قاعة الثدييات" />
+  <img id="bg-img" src="assets/birds_bg.jpg" alt="قاعة الطيور" />
   <img id="arwa-img" src="assets/arwa.png" alt="المرشدة أروى" />
 
   <div id="screen-stage" class="screen active">
@@ -100,13 +99,13 @@
 
     <div id="review-panel" class="info-card-panel">
       <div class="info-header">
-        <div class="info-title">مراجعة أروى — قاعة الثدييات</div>
+        <div class="info-title">مراجعة أروى — قاعة الطيور</div>
         <div class="info-badge">👩‍🏫 مراجعة الدرس قبل التحدي</div>
       </div>
       <ul class="bullets">
-        <li>🦌 يغطي جسم معظم الثدييات (مثل المها العربي) شعر أو فراء يحميها ويدفئها.</li>
-        <li>🍼 تلد معظم الثدييات صغارها وترضعها الحليب، وتتنفس بالرئتين.</li>
-        <li>🧭 تتميز بقدرتها على الحركة والتنقل والبحث عن المأوى الآمن لصغارها.</li>
+        <li>🪶 تتميز الطيور بوجود الريش الذي يغطي جسمها ويحافظ على دفئها ويساعدها على الطيران.</li>
+        <li>🦴 عظامها مجوفة وخفيفة الوزن، ولها أجنحة ومناقير تتنوع حسب نوع الغذاء.</li>
+        <li>🥚 تضع بيضاً ذا قشرة صلبة وتعتني بصغارها.</li>
       </ul>
       <div class="quiz-footer">
         <div class="feedback-text">راجعت أروى معك — هيا نبدأ الأسئلة الخمس!</div>
@@ -116,24 +115,24 @@
 
     <div id="tutorial-panel" class="info-card-panel" style="display:none;">
       <div class="info-header">
-        <div class="info-title">شرح طريقة اللعب — متاهة إنقاذ صغير المها</div>
+        <div class="info-title">شرح طريقة اللعب — التحليق والمناقير والموائد</div>
         <div class="info-badge">🎮 دليل التحدي</div>
       </div>
       <ul class="bullets">
-        <li>🧭 تحرّك بالأسهم أو النقر على الممرات للوصول إلى صغير المها 🦌.</li>
-        <li>🍼 اجمع نقاط الحليب في الطريق، وعند الوصول للصغير سيتبعك داخل الممرات.</li>
-        <li>🏡 أوصل الصغير إلى المأوى الأخضر وتجنّب المفترسات المتحركة.</li>
+        <li>🪽 أولاً: اضغط المسافة (Space) أو انقر/المس برفق للتحليق السلس عبر 15 حلقة ذهبية ⭕.</li>
+        <li>🍽️ ثانياً: حرّك الطائر باللمس أو الماوس أو الأسهم لالتقاط الغذاء المناسب لمنقاره.</li>
+        <li>🐦 الهدهد ➔ الديدان، البطة ➔ الأسماك، الصقر ➔ اللحوم.</li>
       </ul>
       <div class="quiz-footer">
-        <div class="feedback-text">اضغط ابدأ لخوض متاهة قاعة الثدييات!</div>
-        <button class="action-btn" onclick="startMamGame()">ابدأ ▶️</button>
+        <div class="feedback-text">اضغط ابدأ لخوض تحدي قاعة الطيور!</div>
+        <button class="action-btn" onclick="startBirdGame()">ابدأ ▶️</button>
       </div>
     </div>
 
     <div id="quiz-panel" class="quiz-panel" style="display:none;">
       <div class="quiz-header">
         <div>
-          <span class="quiz-hall-title">تحدي المعرفة — قاعة الثدييات</span>
+          <span class="quiz-hall-title">تحدي المعرفة — قاعة الطيور</span>
           <span class="quiz-type-badge" id="quiz-type-label">اختيار من متعدد</span>
         </div>
         <div class="quiz-progress" id="quiz-progress">السؤال 1 من 5</div>
@@ -151,31 +150,30 @@
     <div class="top-bar">
       <button class="back-btn" onclick="returnMain()">🔙 خروج للردهة</button>
       <div class="growth-panel">
-        <span class="stage-label" id="mam-stage-text">🧭 ابحث عن الصغير ثم ارجع للمأوى</span>
-        <div class="progress-track"><div class="progress-fill" id="mam-growth-bar"></div></div>
-        <span id="mam-growth-pct" style="font-weight:bold; color:#fde047;">0%</span>
+        <span class="stage-label" id="bird-stage-text">🪽 الجولة 1/2: التحليق (0/15)</span>
+        <div class="progress-track"><div class="progress-fill" id="bird-growth-bar"></div></div>
+        <span id="bird-growth-pct" style="font-weight:bold; color:#fde047;">0%</span>
       </div>
       <div class="hud-pill">⭐ النقاط: <span class="score-val">0</span></div>
     </div>
 
-    <div class="touch-dpad">
-      <button class="dpad-btn" onclick="tryMove(-1,0)">▲</button>
-      <div class="dpad-row">
-        <button class="dpad-btn" onclick="tryMove(0,1)">►</button>
-        <button class="dpad-btn" onclick="tryMove(1,0)">▼</button>
-        <button class="dpad-btn" onclick="tryMove(0,-1)">◄</button>
-      </div>
+    <div id="beak-banner">
+      <span id="beak-bird-title" style="font-size:21px; font-weight:bold; color:#fde047;">🐦 الطائر الحالي: الهدهد</span>
+      <span style="color:#94a3b8;">|</span>
+      <span id="beak-rule-text" style="font-size:19px; font-weight:bold; color:#7dd3fc;">منقار طويل رفيع ➔ التقط الديدان فقط!</span>
+      <span style="color:#94a3b8;">|</span>
+      <span id="beak-count-text" style="font-size:19px; font-weight:bold; color:#4ade80;">0 / 6</span>
     </div>
 
-    <canvas id="mam-canvas" width="1280" height="720"></canvas>
-    <div class="guide-bar" id="mam-guide-text">🧭 تحرّك بالأسهم (↑ ↓ ← →) للوصول إلى صغير المها 🦌 ثم أوصله إلى المأوى الأخضر 🏡!</div>
+    <canvas id="bird-canvas" width="1280" height="720"></canvas>
+    <div class="guide-bar" id="bird-guide-text">🪽 اضغط المسافة (Space) أو انقر/المس برفق للتحليق السلس داخل الحلقات الذهبية ⭕!</div>
   </div>
 
   <div id="victory-modal" class="victory-modal">
     <div class="victory-card">
-      <img class="medal-preview-img" id="medal-img" alt="ميدالية الثدييات" />
-      <div class="victory-title">وسام مستكشف قاعة الثدييات!</div>
-      <div class="victory-desc">رائع يا بطل! أنقذت صغير المها العربي وعدت للمأوى ونلت ميدالية قاعة الثدييات.</div>
+      <img class="medal-preview-img" id="medal-img" alt="ميدالية الطيور" />
+      <div class="victory-title">وسام مستكشف قاعة الطيور!</div>
+      <div class="victory-desc">أداء مذهل يا بطل! أتقنت التحليق وتكيّف مناقير الطيور ونلت ميدالية قاعة الطيور.</div>
       <button class="action-btn" onclick="finishHall()">العودة للردهة 🏆</button>
     </div>
   </div>
@@ -204,14 +202,14 @@
   let totalScore = 0, completedHalls = { fish:false, amphibians:false, reptiles:false, birds:false, mammals:false };
   try { const s = JSON.parse(localStorage.getItem("vertebratesMuseumSave") || "{}"); if (typeof s.totalScore === "number") totalScore = s.totalScore; if (s.completedHalls) completedHalls = { ...completedHalls, ...s.completedHalls }; } catch(e){}
   function syncScores() { document.querySelectorAll(".score-val").forEach(el => el.textContent = totalScore); document.querySelectorAll(".sound-btn").forEach(b => b.textContent = soundEnabled ? "🔊 الصوت" : "🔇 صامت"); localStorage.setItem("vertebratesMuseumSave", JSON.stringify({ totalScore, completedHalls })); }
-  function returnMain() { mamGameRunning = false; syncScores(); window.location.href = "main.html?view=lobby"; }
+  function returnMain() { birdGameRunning = false; syncScores(); window.location.href = "main.html?view=lobby"; }
 
   const questions = [
-    { type:"mcq", q:"ما الذي يغطي أجسام معظم الثدييات مثل المها العربي والقط والجمل؟", options:["الشعر أو الفراء","القشور الملساء","الريش"], correct:0 },
-    { type:"tf", q:"صح أم خطأ: تلد معظم الثدييات صغارها وترضعها الحليب.", options:["صح ✅","خطأ ❌"], correct:0 },
-    { type:"mcq", q:"كيف تتنفس الثدييات التي تعيش على اليابسة؟", options:["بالخياشيم","بالرئتين","بالزعانف"], correct:1 },
-    { type:"match", q:"وصّل خاصية الثدييات بأهميتها:", pairs:[{left:"🧥 الشعر أو الفراء",right:"حماية الجسم وتدفئته"},{left:"🍼 إرضاع الحليب",right:"تغذية الصغار بعد الولادة"},{left:"🦌 المها العربي",right:"مثال على الثدييات"}] },
-    { type:"tf", q:"صح أم خطأ: الثدييات فقاريات لأن لها عموداً فقرياً.", options:["صح ✅","خطأ ❌"], correct:0 }
+    { type:"mcq", q:"ما الخاصية التي تميز الطيور عن جميع الحيوانات الأخرى؟", options:["وجود الريش الذي يغطي جسمها","وجود الحراشف","العيش تحت الماء"], correct:0 },
+    { type:"tf", q:"صح أم خطأ: تساعد العظام المجوفة الخفيفة الطيور على الطيران بسهولة.", options:["صح ✅","خطأ ❌"], correct:0 },
+    { type:"mcq", q:"كيف تتكاثر الطيور وتعتني بصغارها؟", options:["تلد صغاراً مكتملة النمو","تضع بيضاً ذا قشرة صلبة وتطعم صغارها","تترك بيضها في الماء"], correct:1 },
+    { type:"match", q:"وصّل شكل المنقار بالغذاء المناسب له:", pairs:[{left:"🐦 منقار الهدهد الرفيع",right:"التقاط الديدان والحشرات"},{left:"🦆 منقار البطة العريض",right:"الغذاء في الماء والبرك"},{left:"🦅 منقار الصقر المعقوف",right:"افتراس وتمزيق الغذاء"}] },
+    { type:"tf", q:"صح أم خطأ: جميع الطيور لها نفس شكل المنقار ونفس نوع الغذاء.", options:["صح ✅","خطأ ❌"], correct:1 }
   ];
 
   let qIdx = 0, selectedOption = null, isAnswered = false, pickedLeft = null, matchedSet = new Set();
@@ -277,75 +275,93 @@
     document.getElementById("confirm-btn").textContent = qIdx < questions.length - 1 ? "السؤال التالي ⬅️" : "شرح اللعب 🎮";
   }
 
-  const oryxSprite = new Image(); loadSmartImage(oryxSprite, "assets/oryx", ["png","PNG","jpg","webp"]);
-  const babyOryxSprite = new Image(); loadSmartImage(babyOryxSprite, "assets/baby_oryx", ["png","PNG","jpg","webp"]);
-  const foxSprite = new Image(); loadSmartImage(foxSprite, "assets/fox", ["png","PNG","jpg","webp"]);
-  const snakeSprite = new Image(); loadSmartImage(snakeSprite, "assets/snake", ["png","PNG","jpg","webp"]);
+  const hoopoeSprite = new Image(); loadSmartImage(hoopoeSprite, "assets/hoopoe", ["png","PNG","jpg","webp"]);
+  const duckSprite = new Image(); loadSmartImage(duckSprite, "assets/duck", ["png","PNG","jpg","webp"]);
+  const eagleSprite = new Image(); loadSmartImage(eagleSprite, "assets/eagle", ["png","PNG","jpg","webp"]);
+  const wormSprite = new Image(); loadSmartImage(wormSprite, "assets/worm", ["png","PNG","jpg","webp"]);
+  const fishSprite = new Image(); loadSmartImage(fishSprite, "assets/fish", ["png","PNG","jpg","webp"]);
+  const meatSprite = new Image(); loadSmartImage(meatSprite, "assets/meat", ["png","PNG","jpg","webp"]);
 
-  const canvas = document.getElementById("mam-canvas"), ctx = canvas.getContext("2d");
-  let mamGameRunning = false, mamProgress = 0, lastMove = 0;
-  const cellSize = 72, ox = 64, oy = 92;
-  const maze = [
-    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-    [1,0,0,0,1,0,0,0,0,1,0,0,0,0,2,1],
-    [1,0,1,0,1,0,1,1,0,1,0,1,1,0,0,1],
-    [1,0,1,0,0,0,0,1,0,0,0,1,0,0,1,1],
-    [1,0,1,1,1,1,0,1,1,1,0,1,0,1,0,1],
-    [1,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1],
-    [1,0,1,1,0,0,0,1,1,0,1,1,0,0,0,1],
-    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+  const canvas = document.getElementById("bird-canvas"), ctx = canvas.getContext("2d");
+  let birdGameRunning = false, birdPhase = 1, birdProgress = 0, keys = {};
+  let birdHero = { x:240, y:340, vy:0 }, rings = [], ringsPassed = 0;
+  const targetRings = 15, targetPerBird = 6;
+  const beakStages = [
+    { bird:"hoopoe", name:"الهدهد 🐦", desc:"منقار طويل رفيع ➔ التقط الديدان فقط!", food:"worm" },
+    { bird:"duck", name:"البطة 🦆", desc:"منقار عريض مسطح ➔ التقط الأسماك فقط!", food:"fish" },
+    { bird:"eagle", name:"الصقر 🦅", desc:"منقار حاد معقوف ➔ التقط اللحوم فقط!", food:"meat" }
   ];
-  let mPos = { r:1, c:1 }, bPos = { r:6, c:14, rescued:false }, trail = [], patrols = [], drops = [];
+  let bStage = 0, bCaught = 0, catcher = { x:640, tx:640, y:605, right:true }, foods = [];
 
-  function px(r, c) { return { x: ox + c*cellSize + cellSize/2, y: oy + r*cellSize + cellSize/2 }; }
+  function flap() { birdHero.vy = -4.3; playTone(620,"sine",0.09); }
+  window.addEventListener("keydown", e => { keys[e.key]=true; if(birdGameRunning && birdPhase===1 && (e.code==="Space"||e.key==="ArrowUp"||e.key==="w")){ e.preventDefault(); flap(); } });
+  window.addEventListener("keyup", e => keys[e.key]=false);
+  canvas.addEventListener("mousemove", e => { if(birdGameRunning && birdPhase===2){ const r = canvas.getBoundingClientRect(); catcher.tx = Math.max(90,Math.min(1190,(e.clientX-r.left)*(canvas.width/r.width))); } });
+  canvas.addEventListener("touchmove", e => {
+    if (!birdGameRunning || birdPhase!==2 || !e.touches.length) return;
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    catcher.tx = Math.max(90,Math.min(1190,(e.touches[0].clientX-r.left)*(canvas.width/r.width)));
+  }, { passive: false });
+  canvas.addEventListener("click", () => { if(birdGameRunning && birdPhase===1) flap(); });
+  canvas.addEventListener("touchstart", e => { if(birdGameRunning && birdPhase===1){ e.preventDefault(); flap(); } }, { passive: false });
+
   function updateHUD() {
-    document.getElementById("mam-growth-bar").style.width = mamProgress + "%"; document.getElementById("mam-growth-pct").textContent = Math.round(mamProgress) + "%";
-    document.getElementById("mam-stage-text").textContent = !bPos.rescued ? "🧭 ابحث عن الصغير ثم ارجع للمأوى" : "🏡 اصطحب الصغير إلى المأوى الأخضر";
+    document.getElementById("bird-growth-bar").style.width = birdProgress + "%"; document.getElementById("bird-growth-pct").textContent = Math.round(birdProgress) + "%";
+    const lbl = document.getElementById("bird-stage-text"), g = document.getElementById("bird-guide-text"), ban = document.getElementById("beak-banner");
+    if (birdPhase===1) { ban.classList.remove("active"); lbl.textContent = `🪽 الجولة 1/2: الحلقات (${ringsPassed}/${targetRings})`; g.textContent = "🪽 اضغط المسافة (Space) أو انقر/المس برفق للتحليق داخل الحلقات الذهبية ⭕!"; }
+    else { const st = beakStages[bStage]; ban.classList.add("active"); document.getElementById("beak-bird-title").textContent = `الطائر: ${st.name}`; document.getElementById("beak-rule-text").textContent = st.desc; document.getElementById("beak-count-text").textContent = `${bCaught} / ${targetPerBird}`; lbl.textContent = "🍽️ الجولة 2/2: المناقير والموائد"; g.textContent = "↔️ حرّك الطائر باللمس أو الماوس أو الأسهم لالتقاط الغذاء المناسب لمنقاره!"; }
     syncScores();
   }
-  function startMamGame() {
+  function startBirdGame() {
     document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); document.getElementById("screen-game").classList.add("active");
-    document.getElementById("arwa-img").style.display = "none"; mamProgress = 0; mPos = { r:1, c:1 }; bPos = { r:6, c:14, rescued:false }; trail = [{ r:1, c:1 }];
-    patrols = [{ type:"fox", r:5, c:3, dr:0, dc:1, t:0 }, { type:"snake", r:3, c:9, dr:0, dc:-1, t:0 }];
-    drops = [{ r:1, c:6, done:false }, { r:5, c:8, done:false }, { r:2, c:13, done:false }];
-    updateHUD(); mamGameRunning = true; requestAnimationFrame(loop);
+    document.getElementById("arwa-img").style.display = "none"; birdPhase = 1; birdProgress = 0; ringsPassed = 0; birdHero = { x:240, y:340, vy:0 }; rings = [];
+    for (let i=0;i<4;i++) rings.push({ x:680+i*480, y:230+Math.random()*240, r:86, passed:false });
+    updateHUD(); birdGameRunning = true; requestAnimationFrame(loop);
   }
-  function tryMove(dr, dc) {
-    if (!mamGameRunning) return; const now = Date.now(); if (now - lastMove < 120) return;
-    const nr = mPos.r+dr, nc = mPos.c+dc;
-    if (nr>=0 && nr<maze.length && nc>=0 && nc<maze[0].length && maze[nr][nc]!==1) {
-      lastMove = now; mPos.r = nr; mPos.c = nc; playTone(540,"sine",0.07);
-      if (bPos.rescued) { trail.unshift({r:nr,c:nc}); if(trail.length>4)trail.pop(); const f=trail[trail.length-1]||mPos; bPos.r=f.r; bPos.c=f.c; }
-      drops.forEach(d=>{ if(!d.done && d.r===nr && d.c===nc){ d.done=true; totalScore+=35; mamProgress=Math.min(95,mamProgress+15); playTone(820,"sine",0.14); updateHUD(); } });
-      if (!bPos.rescued && mPos.r===bPos.r && mPos.c===bPos.c) { bPos.rescued=true; totalScore+=60; mamProgress=Math.max(mamProgress,50); playTone(900,"triangle",0.25); updateHUD(); }
-      if (bPos.rescued && maze[nr][nc]===2) { mamProgress=100; updateHUD(); mamGameRunning=false; completedHalls.mammals=true; totalScore+=200; syncScores(); loadSmartImage(document.getElementById("medal-img"),"assets/medal_mammals",["png","PNG","jpg","webp"]); playFanfare(); document.getElementById("victory-modal").classList.add("show"); }
-    }
-  }
-  window.addEventListener("keydown", e => { if(!mamGameRunning)return; if(e.key==="ArrowUp"||e.key==="w"){e.preventDefault();tryMove(-1,0);} if(e.key==="ArrowDown"||e.key==="s"){e.preventDefault();tryMove(1,0);} if(e.key==="ArrowLeft"||e.key==="a"){e.preventDefault();tryMove(0,-1);} if(e.key==="ArrowRight"||e.key==="d"){e.preventDefault();tryMove(0,1);} });
-  canvas.addEventListener("click", e => { if(!mamGameRunning)return; const r=canvas.getBoundingClientRect(), cx=(e.clientX-r.left)*(canvas.width/r.width), cy=(e.clientY-r.top)*(canvas.height/r.height), mp=px(mPos.r,mPos.c); if(Math.abs(cx-mp.x)>Math.abs(cy-mp.y))tryMove(0,cx>mp.x?1:-1); else tryMove(cy>mp.y?1:-1,0); });
+  function initBeak() { birdPhase = 2; birdProgress = 50; bStage = 0; bCaught = 0; catcher = { x:640, tx:640, y:605, right:true }; foods = []; for (let i=0;i<4;i++) spawnFood(-120-i*240); updateHUD(); }
+  function spawnFood(sy = -80) { const all = ["worm","fish","meat"], tgt = beakStages[bStage].food; foods.push({ x:110+Math.random()*1060, y:sy, vy:0.95+Math.random()*0.4, type:Math.random()<0.45?tgt:all[Math.floor(Math.random()*3)] }); }
   function loop() {
-    if (!mamGameRunning) return; ctx.clearRect(0,0,1280,720);
-    for (let r=0;r<maze.length;r++) for (let c=0;c<maze[0].length;c++) {
-      const cell=maze[r][c], x=ox+c*cellSize, y=oy+r*cellSize;
-      if(cell===1){ctx.fillStyle="rgba(120,53,15,0.85)";ctx.fillRect(x+2,y+2,cellSize-4,cellSize-4);ctx.strokeStyle="#f59e0b";ctx.lineWidth=2;ctx.strokeRect(x+2,y+2,cellSize-4,cellSize-4);}
-      else if(cell===2){ctx.fillStyle="rgba(34,197,94,0.55)";ctx.fillRect(x+2,y+2,cellSize-4,cellSize-4);ctx.font="bold 15px Segoe UI";ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText("🏡 مأوى",x+cellSize/2,y+cellSize/2+5);}
-      else{ctx.fillStyle="rgba(254,243,199,0.25)";ctx.fillRect(x+2,y+2,cellSize-4,cellSize-4);}
+    if (!birdGameRunning) return; ctx.clearRect(0,0,1280,720);
+    if (birdPhase===1) {
+      birdHero.vy = Math.min(3.6,birdHero.vy+0.13); birdHero.y += birdHero.vy;
+      if (birdHero.y<90){birdHero.y=90;birdHero.vy=0;} if (birdHero.y>635){birdHero.y=635;birdHero.vy=-3.8;}
+      rings.forEach(ring=>{
+        ring.x -= 1.85; if(ring.x<-100){ring.x=1380;ring.y=210+Math.random()*270;ring.passed=false;}
+        ctx.save(); ctx.beginPath(); ctx.ellipse(ring.x,ring.y,26,ring.r,0,0,Math.PI*2); ctx.lineWidth=10; ctx.strokeStyle=ring.passed?"#22c55e":"#facc15"; ctx.stroke(); ctx.restore();
+        if (!ring.passed && Math.abs(birdHero.x-ring.x)<30 && Math.abs(birdHero.y-ring.y)<ring.r) { ring.passed=true; ringsPassed++; totalScore+=25; birdProgress=Math.round((ringsPassed/targetRings)*50); playTone(840,"sine",0.16); updateHUD(); if(ringsPassed>=targetRings){initBeak();return;} }
+      });
+      ctx.save(); ctx.translate(birdHero.x,birdHero.y); ctx.rotate(Math.max(-0.28,Math.min(0.32,birdHero.vy*0.06)));
+      if (hoopoeSprite.complete&&hoopoeSprite.naturalWidth>0) ctx.drawImage(hoopoeSprite,-75,-65,150,130); else { ctx.font="60px Segoe UI"; ctx.textAlign="center"; ctx.fillText("🦅",0,15); }
+      ctx.restore();
+    } else if (birdPhase===2) {
+      if (keys["ArrowLeft"]||keys["a"]) catcher.tx-=7; if (keys["ArrowRight"]||keys["d"]) catcher.tx+=7; catcher.tx = Math.max(90,Math.min(1190,catcher.tx));
+      const dx = catcher.tx-catcher.x; if (Math.abs(dx)>1.5) catcher.right = dx>0; catcher.x += dx*0.12;
+      const st = beakStages[bStage];
+      for (let i=foods.length-1;i>=0;i--) {
+        const fd = foods[i]; fd.y += fd.vy;
+        const sp = fd.type==="worm"?wormSprite:(fd.type==="fish"?fishSprite:meatSprite);
+        if (sp.complete&&sp.naturalWidth>0) ctx.drawImage(sp,fd.x-42,fd.y-42,84,84); else { ctx.font="42px Segoe UI"; ctx.textAlign="center"; ctx.fillText(fd.type==="worm"?"🪱":(fd.type==="fish"?"🐟":"🥩"),fd.x,fd.y); }
+        if (Math.hypot(catcher.x-fd.x,catcher.y-fd.y)<75) {
+          foods.splice(i,1); spawnFood(-90);
+          if (fd.type===st.food) {
+            bCaught++; totalScore+=30; const tot = bStage*targetPerBird+bCaught; birdProgress=Math.min(100,50+Math.round((tot/(beakStages.length*targetPerBird))*50)); playTone(880,"triangle",0.18);
+            if (bCaught>=targetPerBird) { bStage++; bCaught=0; if(bStage>=beakStages.length){ birdGameRunning=false; completedHalls.birds=true; totalScore+=200; syncScores(); document.getElementById("beak-banner").classList.remove("active"); loadSmartImage(document.getElementById("medal-img"),"assets/medal_birds",["png","PNG","jpg","webp"]); playFanfare(); document.getElementById("victory-modal").classList.add("show"); return; } }
+            updateHUD();
+          } else playTone(200,"sawtooth",0.22);
+        } else if (fd.y>760) { foods.splice(i,1); spawnFood(-90); }
+      }
+      ctx.save(); ctx.translate(catcher.x,catcher.y); if(!catcher.right)ctx.scale(-1,1);
+      const bsp = st.bird==="hoopoe"?hoopoeSprite:(st.bird==="duck"?duckSprite:eagleSprite);
+      if (bsp.complete&&bsp.naturalWidth>0) ctx.drawImage(bsp,-85,-75,170,150);
+      ctx.restore();
     }
-    drops.forEach(d=>{ if(!d.done){ const p=px(d.r,d.c); ctx.font="30px Segoe UI"; ctx.textAlign="center"; ctx.fillText("🍼",p.x,p.y+10); } });
-    patrols.forEach(pt=>{
-      pt.t++; if(pt.t>=34){pt.t=0;let nr=pt.r+pt.dr,nc=pt.c+pt.dc;if(maze[nr]?.[nc]!==0){pt.dr*=-1;pt.dc*=-1;nr=pt.r+pt.dr;nc=pt.c+pt.dc;}if(maze[nr]?.[nc]===0){pt.r=nr;pt.c=nc;}}
-      const p=px(pt.r,pt.c), sp=pt.type==="fox"?foxSprite:snakeSprite;
-      if(sp.complete&&sp.naturalWidth>0)ctx.drawImage(sp,p.x-28,p.y-28,56,56);else{ctx.font="34px Segoe UI";ctx.textAlign="center";ctx.fillText(pt.type==="fox"?"🦊":"🐍",p.x,p.y+10);}
-      if(pt.r===mPos.r && pt.c===mPos.c){playTone(200,"sawtooth",0.25);mPos={r:1,c:1};if(bPos.rescued){bPos={r:6,c:14,rescued:false};mamProgress=Math.max(0,mamProgress-15);updateHUD();}}
-    });
-    const bp=px(bPos.r,bPos.c); if(babyOryxSprite.complete&&babyOryxSprite.naturalWidth>0)ctx.drawImage(babyOryxSprite,bp.x-26,bp.y-26,52,52);else{ctx.font="34px Segoe UI";ctx.textAlign="center";ctx.fillText("🦌",bp.x,bp.y+10);}
-    const mp=px(mPos.r,mPos.c); if(oryxSprite.complete&&oryxSprite.naturalWidth>0)ctx.drawImage(oryxSprite,mp.x-34,mp.y-34,68,68);else{ctx.font="44px Segoe UI";ctx.textAlign="center";ctx.fillText("🦌",mp.x,mp.y+14);}
     requestAnimationFrame(loop);
   }
   function finishHall() { syncScores(); window.location.href = "main.html?view=finale"; }
 
   window.addEventListener("DOMContentLoaded", () => {
-    loadSmartImage(document.getElementById("bg-img"), "assets/mammals_bg", ["jpg","jpeg","png","JPG","PNG"]);
+    loadSmartImage(document.getElementById("bg-img"), "assets/birds_bg", ["jpg","jpeg","png","JPG","PNG"]);
     loadSmartImage(document.getElementById("arwa-img"), "assets/arwa", ["png","PNG","jpg","webp"]);
     syncScores();
   });
